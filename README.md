@@ -60,3 +60,7 @@ The two constant routines enclose variational constants. The finite examples tes
 ## Citation
 
 [Citation metadata](CITATION.cff) accompanies the verification software. The [repository address](https://github.com/zxcipo753/bertsch-parameter-resonant-lattice-unitary-fermi-gas) is recorded in both metadata files.
+
+## Lean 4 companion archive (partial formalization)
+
+Version `1.0.1` adds the Stage-1 Lean 4 companion archive `bertsch-lattice-fermi-gas-lean4-v101.tar.gz`, verified across four independent kernel gates without custom axioms (71 audited root declarations; see `SCOPE.md` inside the archive). The joint dilute limit and unconditional physical interval transfer remain outside the Lean kernel.

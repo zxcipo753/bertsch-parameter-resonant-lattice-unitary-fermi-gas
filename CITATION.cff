@@ -11,7 +11,7 @@ authors:
     email: qianpeng@student.unimelb.edu.au
     orcid: "https://orcid.org/0009-0009-2486-2485"
 repository-code: "https://github.com/zxcipo753/bertsch-parameter-resonant-lattice-unitary-fermi-gas"
-version: "1.0.0"
+version: "1.0.1"
 keywords:
   - unitary Fermi gas
   - Bertsch parameter
