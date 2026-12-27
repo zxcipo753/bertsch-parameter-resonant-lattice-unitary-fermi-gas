@@ -1,0 +1,1228 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,top=0.94in,bottom=0.96in,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={The Bertsch parameter for a family of resonant lattice Fermi gases},
+ pdfauthor={Peiwei Wu and Qian Peng},pdfsubject={Joint dilute limit and two-sided bounds in three dimensions}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\numberwithin{equation}{section}
+\DeclareMathOperator{\atanh}{arctanh}
+\newcommand{\contact}{\mathcal C}
+\newcommand{\free}{D_{\rm F}}
+\newcommand{\cube}{\mathcal A}
+\newcommand{\zone}{\mathcal B}
+\setlength{\emergencystretch}{1.6em}
+\clubpenalty=9000
+\widowpenalty=9000
+\displaywidowpenalty=9000
+\raggedbottom
+\title{The Bertsch parameter for a family of\\ resonant lattice Fermi gases}
+\author{Peiwei Wu \and Qian Peng\thanks{Corresponding author. Email: \texttt{qianpeng@student.unimelb.edu.au}.}}
+\date{December 28, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We consider a balanced two-component Fermi gas on the three-dimensional cubic lattice with an on-site attraction tuned to a two-body resonance.
+As the particle number tends to infinity and the density tends to zero at arbitrary relative rates, the ground energy in free-gas units converges uniformly over a three-parameter family of dispersions.
+The limit satisfies \(0.2067<\xi<0.591\). A spatial partition that keeps coincident particles together reduces the limit to Dirichlet problems at fixed populations.
+In a balanced cube, an exterior-power estimate for a positive ground-state matrix permits the removal of configurations with two simultaneous near contacts at vanishing energy cost.
+The remaining comparison between lattices involves only one contact at a time.
+The bounds follow from a one-body occupation inequality and a number-projected pairing state.
+\end{abstract}
+
+\section{The lattice model and the joint limit}\label{intro}
+At resonance the attraction can cancel most of the kinetic energy.
+This makes even the leading coefficient of the dilute ground energy sensitive, in principle, to the treatment of large momenta.
+We ask whether this coefficient changes when the hopping in each of the three coordinate directions is varied independently and the two-body resonance is kept fixed.
+
+Let \(L\) be a positive integer, \(\Lambda_L=(\mathbb Z/L\mathbb Z)^3\), \(V=L^3\), and \(N=2m\) with \(1\le m\le V\).
+The Hilbert space is
+\(\bigwedge^m\ell^2(\Lambda_L)\otimes\bigwedge^m\ell^2(\Lambda_L)\)
+over \(\mathbb C\).
+Use the unitary discrete Fourier transform with momenta \(k\in(2\pi/L)\Lambda_L\) represented in \(\zone=[-\pi,\pi)^3\).
+In units \(\hbar^2/(2m_{\rm particle})=1\), our entire regularization family is
+\begin{equation}\label{family}
+ \cube=[0,1]^3,\qquad q_j(k)=\sin^2(k_j/2),\qquad
+ \varepsilon_a(k)=4\sum_{j=1}^3\big(q_j(k)+a_jq_j(k)^2\big),\quad a\in\cube .
+\end{equation}
+Write \([f]=\int_{\zone}f(k)\,d^3k/(2\pi)^3\) and \([f]_L=V^{-1}\sum_k f(k)\).
+With \(n\) denoting the number operator in the indicated orbital, set
+\begin{equation}\label{tuning}
+ \frac1{g_a}=\int_\zone\frac{d^3k}{(2\pi)^3\,2\varepsilon_a(k)},\qquad
+ H_a=T(\varepsilon_a)-g_a\contact,\qquad E_a=\min\operatorname{spec} H_a ,
+\end{equation}
+where \(T(f)=\sum_{k,\sigma}f(k)n_{k\sigma}\) and
+\(\contact=\sum_x n_{x\uparrow}n_{x\downarrow}\).
+The integral in \eqref{tuning} sets the coupling in every periodic and Dirichlet box.
+The periodic zero mode stays in the kinetic energy.
+There is no finite-volume retuning.
+
+Put \(\rho=N/V,\ h=\rho^{1/3},\ s=Nh^2,\ k_F=(3\pi^2)^{1/3}h\).
+Our denominator is the continuum free-gas expression
+\[
+ E_F^0=\tfrac35 Nk_F^2=\free s,\qquad \free=\tfrac35(3\pi^2)^{2/3}.
+\]
+\begin{theorem}[Joint dilute limit]\label{main}
+There is a unique constant \(\xi\) such that for each \(\eta>0\) there exist \(M\in\mathbb N\) and \(r>0\) for which every admissible balanced box satisfies
+\[
+ N\ge M,\quad 0<N/L^3\le r
+ \quad\Longrightarrow\quad
+ \sup_{a\in\cube}\left|\frac{E_a}{E_F^0}-\xi\right|<\eta .
+\]
+With \(x_*\) and \(J\) defined in \eqref{root} and \eqref{number}, respectively,
+\begin{equation}\label{bounds}
+ 0.2067<x_*^{10/3}\le\xi\le(6\pi^2J)^{-2/3}<0.591 .
+\end{equation}
+\end{theorem}
+
+\paragraph{Order of limits and scope.}
+We take \(N\to\infty\) and \(\rho\to0\) jointly.
+Equivalently \(h\to0\) and \(Lh=N^{1/3}\to\infty\), with no further relation.
+The vector \(a\) may vary with every box.
+The theorem leaves open identification with a specified self-adjoint continuum many-contact Hamiltonian, universality outside \eqref{family}, and the exact numerical value of the physical Bertsch parameter.
+
+\paragraph{Dirichlet characterization.}
+For \(m\) particles of each spin let \(e_m(\ell,a)\) be the ground energy in a cube of \(\ell^3\) sites.
+Dirichlet energy always means the infinite-lattice quadratic form evaluated after zero extension.
+We will prove
+\begin{equation}\label{character}
+ \lambda_m=\lim_{\ell\to\infty}\ell^2 e_m(\ell,a)
+ \quad\text{uniformly in }a,\qquad
+ \free\xi=\inf_{m\ge1}\frac{\lambda_m}{(2m)^{5/3}} .
+\end{equation}
+Here the limit inside the infimum is at fixed \(m\).
+To connect it to the joint limit, we first fix a large dimensionless localization scale.
+Only finitely many populations then need comparison.
+We take the joint limit before sending the localization scale to infinity.
+No rate uniform in \(m\) enters this argument.
+
+\paragraph{Two uses of spin symmetry.}
+First, for a \emph{balanced} Dirichlet cube, spin reflection positivity in the sense of Lieb~\cite{Lieb} gives a ground state whose coefficient matrix is positive semidefinite.
+One such matrix suffices to control two simultaneous near contacts.
+Second, localization produces cubes with arbitrary spin populations.
+Exchanging the two spin labels is a unitary equivalence between the sectors \((u,v)\) and \((v,u)\).
+Four copies of each orientation in eight disjoint cubes restore balance.
+This counting argument requires no positivity in an unbalanced sector.
+
+\subsection{Relation to earlier work}
+The low-density analysis of the repulsive Hubbard model gives a correction proportional to the scattering length times the product of the spin densities~\cite{SY}.
+At resonance the scattering length is infinite, so that expansion gives no coefficient at the scale \(N\rho^{2/3}\).
+Carlson, Gandolfi, Schmidt and Zhang~\cite{CGSZ} compared several lattice dispersions by auxiliary-field Monte Carlo and found consistent dilute extrapolations.
+Here both the relative rate of the two limits and the choice of dispersion in \eqref{family} enter the uniform estimate.
+
+Goto~\cite[Theorems 1.1 and 1.4]{Goto} proves stability and a three-dimensional thermodynamic limit for a continuum point-interaction form with Dirichlet boundary conditions at fixed positive spin densities.
+At unitarity the lower bound in that thermodynamic limit is zero.
+The positive-scattering-length asymptotic in~\cite[Corollary 1.5]{Goto} concerns a different regime.
+The lattice argument in~\cite[Proposition 2.1]{Goto} uses spin reflection positivity and an exterior power of a resolvent.
+Section~\ref{matrix} modifies that comparison to control a ground matrix itself, which allows us to compare lattice minima without identifying a continuum many-contact operator.
+
+The one-orbital Lyapunov argument of Neko2333OWO~\cite{Neko} gives a local Pauli inequality in a study of a continuum charge form.
+We give the finite-dimensional argument below and sum it over site orbitals.
+The resulting inequality controls the energy and the high-momentum occupation for every spin split. A further step is needed for existence, since a lower bound on a charge form alone does not compare minima for different lattice spacings.
+On the upper side, the zero-temperature mean-field equations studied in~\cite{MPS} supply the shape of a trial state.
+We perform the ultraviolet subtraction at fixed particle number before estimating the projection error.
+
+\subsection{Structure of the proof}
+Sections~\ref{lower} and~\ref{upper} bound the lower and upper accumulation values directly.
+Section~\ref{local} constructs a spatial partition for which a doubly occupied site never loses its attraction.
+At fixed population, Section~\ref{matrix} controls configurations near more than one contact diagonal.
+Sections~\ref{transfer} and~\ref{glue} compare the remaining pieces and recover the localization correction upon recombination.
+Section~\ref{finish} proves \eqref{character} and completes the joint limit.
+Appendix~\ref{deriv} explains the obstruction to a direct differentiation argument.
+Appendix~\ref{cert} gives the decimal enclosures.
+
+Below we often suppress \(a\), write \(H_\Psi,T_\Psi(f),\contact_\Psi\) for expectations in a normalized state, and use \(\int_p\) for integration on \(\mathbb R^3\) with measure \(d^3p/(2\pi)^3\).
+Constants in estimates are uniform on \(\cube\).
+Dependence on a fixed particle number will be indicated when relevant.
+
+\section{An occupation bound and the lower estimate}\label{lower}
+\subsection{Resonance and pair multiplicity}
+On the chosen zone,
+\[
+ \frac4{\pi^2}|k|^2\le\varepsilon(k)\le 2|k|^2,\qquad
+ \varepsilon(k)=|k|^2+O(|k|^4),\qquad 0<c\le g\le C .
+\]
+In the infinite lattice at total momentum zero, the two-body interaction acts on a relative Fourier amplitude \(\psi\) by \(-g[\psi]\).
+Thus \(\psi=(2\varepsilon)^{-1}\) solves \(2\varepsilon\psi=g[\psi]\) by \eqref{tuning}.
+This threshold solution is integrable but fails to be square integrable at zero.
+For a positive mass \(\tau\), Cauchy--Schwarz and \([(2\varepsilon+\tau)^{-1}]<1/g\) exclude a negative eigenvalue in this channel.
+
+Why does a two-body estimate fail to give the desired many-body bound directly?
+On the periodic lattice define \(F_{P,k}=c_{P-k,\downarrow}c_{k,\uparrow}\Psi\) for a normalized balanced state, with the usual canonical anticommutation relations.
+Then
+\[
+ \contact_\Psi=V^{-1}\sum_P\|\sum_k F_{P,k}\|^2,\qquad
+ \sum_{P,k}(f(k)+f(P-k))\|F_{P,k}\|^2=m\,T_\Psi(f).
+\]
+The second identity counts every occupied spin against all opposite partners.
+Summing a two-body inequality over the pair momenta therefore charges the kinetic energy \(m\) times.
+For example, take \(L=2\), \(a=0\) and occupy \(0,(\pi,0,0)\) in each spin.
+The weighted sum over pairs for \(f=\varepsilon\) is 16, while the kinetic energy is 8.
+Dividing the pair estimate by \(m\) would also divide the attraction by \(m\).
+
+\subsection{A one-orbital estimate}
+We use the Lyapunov equation and the two vacancy factors of~\cite{Neko}.
+The estimate retains the full contact coefficient in every spin sector.
+
+\begin{lemma}\label{pauli}
+For every strictly positive momentum weight \(f\), the following operator inequality holds on the whole Fock space.
+\begin{equation}\label{pauliop}
+\contact\le [1/(2f)]_L\,T(f).
+\end{equation}
+\end{lemma}
+\begin{proof}
+
+In the one-particle space take \(D=(2f)^{-1}\) diagonal in momentum and \(u=|x\rangle\) a unit site orbital.
+Solve \(DA+AD=uu^*\) by \(A=\int_0^\infty e^{-tD}uu^* e^{-tD}\,dt\ge0\).
+Write \(K=d\Gamma_\uparrow(A)+d\Gamma_\downarrow(A)\), \(B(u)=c_\downarrow(u)c_\uparrow(u)\).
+Moving the exponential past both annihilators gives
+\[
+ B(u)e^{-tK}B(u)^*
+   = e^{-tK/2} B(w)B(w)^* e^{-tK/2},\qquad w=e^{-tA/2}u .
+\]
+The middle product is exactly \((\|w\|^2-n_\uparrow(w))(\|w\|^2-n_\downarrow(w))\), where \(n_\sigma(w)=c_\sigma^*(w)c_\sigma(w)\).
+Each commuting factor is in \([0,\|w\|^2]\).
+This is the Pauli step.
+Moreover
+\[
+ \int_0^\infty\|w\|^4dt
+ =\langle u,\int_0^\infty e^{-tA}uu^* e^{-tA}\,dt\,u\rangle
+ =\langle u,Du\rangle .
+\]
+Indeed the integrand matrix is \(-\partial_t(e^{-tA}De^{-tA})\) and \(u\perp\ker A\) by the Lyapunov equation. \(B(u)\) kills \(\ker K\), so integrating proves \(B K^\dagger B^*\le\langle u,Du\rangle\,1\), with the inverse taken on the support.
+The operator norm of \(B K^{\dagger/2}\) then gives \(B^*B\le\langle u,Du\rangle K\).
+Finally \(\sum_x A_x=(2D)^{-1}=f\) by the same equation and \(\langle x,Dx\rangle=[1/(2f)]_L\). Summing the site estimates proves \eqref{pauliop}.
+\end{proof}
+
+Define \(n_k=\langle n_{k\uparrow}+n_{k\downarrow}\rangle/2\).
+For any spin split with \(N\) particles, minimization in \eqref{pauliop} yields
+\begin{equation}\label{scalar}
+0\le n_k\le1,\quad \sum n_k=N/2,\qquad
+ \contact_\Psi\le V^{-1}(\sum_k\sqrt{n_k})^2 .
+\end{equation}
+Indeed use \(f\propto1/\sqrt{n_k}\), taking a limit at zeros.
+Conversely Cauchy--Schwarz gives \eqref{pauliop} for every weight from this scalar bound.
+
+\subsection{Estimates on the momentum grid}
+
+For later use set \(v=4\sum_j b_jq_j^2\) for a unit direction \(b\).
+Then \(|v|\le\varepsilon^2/4\), \(|v|\le\varepsilon\), and derivatives of order \(j\le2\) of \(1/\varepsilon\) away from zero are \(O(|k|^{-2-j})\).
+Partition the torus into cubes of side \(2\pi/L\) centered at grid points.
+Omitting zero, the normalized sum of \(1/\varepsilon\) differs from its integral by \(O(L^{-1})\).
+The cubes within a fixed number of mesh widths of zero cost \(O(L^{-1})\) by integrability and the pointwise bound.
+On the other cubes the centered Taylor error is bounded after summation by \(O(L^{-2})\int_{1/L}^{O(1)}r^{-2}dr\).
+For \(v/\varepsilon^2\) with value zero assigned at zero, the analogous error is \(O(L^{-2})\) by its \(O(|k|^{-2})\) Hessian.
+The same argument gives \(O(L^{-1})\) for \(1/(\varepsilon+\tau^2)\), uniformly for \(\tau\ge L^{-1}\), and for \(1/(2(\varepsilon+\tau^2+\lambda v))\) with \(|\lambda|\le1/2\).
+For a fixed nonzero twist separated from zero by a fixed fraction of a mesh the reciprocal error is also \(O(L^{-1})\).
+
+We repeatedly use scaled Riemann sums at scale \(b\downarrow0,\ Lb\to\infty\).
+After \(k=bp\) the mesh tends to zero and \(\varepsilon(bp)/b^2\to |p|^2\) uniformly on compacts.
+More precisely, suppose the rescaled summands \(F_b(p)\) converge locally uniformly away from zero to a continuous \(F\), with uniform bounds \(C|p|^{-2}\) near zero and \(C|p|^{-4}\) at infinity. Then
+\[
+ b^{-3}V^{-1}\sum_{k\ne0}F_b(k/b)\longrightarrow\int_p F(p).
+\]
+On a fixed compact annulus this follows by uniform convergence and ordinary Riemann summation.
+For a singularity \(O(|p|^{-2})\) omit zero and sum in mesh shells, giving \(O(\delta)\) on \(0<|p|\le\delta\).
+The tail past \(R\ge1\) is \(O(1/R)\) by the same shell count.
+These bounds also apply to the corresponding integrals.
+This proves convergence uniformly by sequential compactness, without comparing \(h\) to \(1/N\).
+
+\subsection{A lower bound from a truncated dispersion}
+
+We seek a weight for which \(g[1/(2f)]_L\le1\) and \(\varepsilon-f\) is a positive constant outside a small ball.
+The occupation cap then controls the loss inside the ball.
+Define \(x_*\) by
+\begin{equation}\label{root}
+ B(x_*)=0,\qquad B(x)=\frac{1}{3(1-x^2)}-1+x\atanh x,\qquad 0<x_*<1 .
+\end{equation}
+The function \(B\) increases strictly from \(-2/3\) to infinity on \((0,1)\).
+Fix \(0<x<1\), let \(b=\beta k_F\) with fixed \(\beta>0\), and choose
+\[
+ f=\max(\varepsilon-x^2b^2,(1-x^2)b^2).
+\]
+Then, subtracting the singularity before taking the scaled limit,
+\[
+ [1/(2f)]_L-1/g
+ =\frac b{4\pi^2} B(x)+o(b).
+\]
+Indeed the integral below unit scaled radius gives the first two terms.
+Above it the integrand is \(x^2/(r^2-x^2)\) in the radial integral.
+The omitted inverse at zero costs \(O(1/L)\) and the retained floor there contributes \(O(1/(Vb^2))=o(b)\).
+
+For \(x<x_*\), \eqref{pauliop} gives \(H\ge T(\varepsilon-f)\) eventually.
+The cap costs at most two particles per momentum, so
+\[
+ E\ \ge\ x^2b^2N-2\sum_k(b^2-\varepsilon_k)_+
+ = x^2b^2N-\frac{2Vb^5}{15\pi^2}+o(Vb^5).
+\]
+After division by \(Nk_F^2\) this is \(x^2\beta^2-(2/5)\beta^5+o(1)\).
+Choose \(\beta^3=x^2\), then take \(x\uparrow x_*\) after the liminf.
+This gives \(x_*^{10/3}\) in free-gas units.
+
+\paragraph{Sharpness of the relaxation.} The lower constant is optimal under the scalar constraints \eqref{scalar}.
+At \(x=x_*\) put \(z=(1-x^2)b^2\) and \(n=(z/f)^2\), choosing \(b\) for \(\sum n=m\) by continuity.
+Its leading mass per volume is
+\[
+ \frac{b^3}{2\pi^2}\left[\frac13+(1-x^2)^2
+ \int_1^\infty \frac{r^2\,dr}{(r^2-x^2)^2}\right]=\frac{b^3}{6\pi^2 x^2}.
+\]
+The integral is \(1/(2(1-x^2))+\atanh(x)/(2x)\).
+Bracketing by fixed multiples of \(k_F\) gives \(b/k_F\to x^{2/3}\).
+Saturate the scalar cap on \(\contact_\Psi\) in \eqref{scalar}.
+The inequality at \(f\) becomes equality in \eqref{pauliop} at the scalar level.
+The error \((1-g[1/(2f)]_L)T_\Psi(f)\) is \(o(b)O(Vb^4)\), and the low modes are full.
+This does not construct a state saturating the Pauli estimate.
+
+\subsection{Contact control on the energy scale}
+
+The free Fermi sea gives \(E\le C_2 s\) by filling \(m\) momenta per spin of radius \(O(h)\), using \(Lh\to\infty\).
+In fact, for every normalized state with \(H_\Psi\le C_2s\), \eqref{pauliop} with \(f=\varepsilon+h^2\) implies
+\[
+ [1/(2f)]_L=1/g-h/(8\pi)+o(h),\quad
+ H_\Psi\ge(1-g[1/(2f)]_L)T_\Psi(\varepsilon)-Nh^2 .
+\]
+The coefficient follows by integrating \(-1/(1+r^2)\) radially after scaling.
+Thus \(T_\Psi(\varepsilon)+\contact_\Psi=O(Nh)\).
+Replacing the coupling by an \(O(L^{-1})\) perturbation costs at most
+\[
+               O(Nh/L)/s=O(N^{-1/3})
+\]
+in units of \(s\), including for minima by testing in both directions.
+Indeed the same coercive coefficient survives such a shift.
+The reciprocal estimate applies to the zero-omitted or fixed separated twist average.
+Only the coupling is changed here.
+The kinetic operator remains periodic.
+
+\section{A number-projected variational upper bound}\label{upper}
+The BCS trial shape comes from the mean-field equations in~\cite{MPS}.
+Number projection needs some care. A relative error \(o(1)\) on a term of size \(Nh\) can be larger than \(Nh^2\).
+We isolate the cancellation algebraically, before making any probability approximation.
+
+\subsection{The gap and number equations}
+Write \(u=|p|^2,\ W=\sqrt{(u-1)^2+d^2}\).
+Fix the positive \(d\) solving
+\[
+ \int_p (1/u-1/W)=0.
+\]
+In radial variables the integrand is \(1-r^2/\sqrt{(r^2-1)^2+d^2}\), apart from a positive common constant.
+It increases strictly with \(d\), is locally dominated for \(d>0\), tends in integral to \(-\infty\) at zero by the logarithm near \(r=1\), and is positive in integral for large \(d\).
+For the last claim scale \(r=\sqrt d\,y\) and divide the integral by \(\sqrt d\).
+The limit is the integral of \(1-y^2/\sqrt{y^4+1}\), positive and finite, by an \(O(y^{-2})\) bound for \(y\ge2,d\ge1\).
+
+Define
+\begin{equation}\label{number}\begin{gathered}
+ t(u)=\frac{d}{W+u-1},\quad P(u)=\frac{t^2}{1+t^2}=\frac{1-(u-1)/W}{2},\\
+  Z(u)=\frac{t}{1+t^2}=\frac d{2W},\quad J=\int_p P(u).
+\end{gathered}\end{equation}
+In particular \(t(u)=d/(2u)+O(u^{-2})\) at infinity and is bounded at zero.
+The trial state uses \(\theta=0\) below. We include the other choices for Appendix~\ref{deriv}.
+With \(v\) as in Section~\ref{lower}, let
+\[
+ t_i=t(\varepsilon_i/\kappa^2)(1+\theta r_i),\qquad
+ \theta=0,\ \pm\kappa,\ \text{or }\sqrt\kappa,\quad r_i=v_i/\varepsilon_i,\ r_0=0 .
+\]
+Here \(i\) ranges over momenta.
+Put \(P_i=t_i^2/(1+t_i^2)\), \(Z_i=t_i/(1+t_i^2)\), and choose \(\kappa\) with \(\sum_i P_i=m\).
+Such a choice exists eventually and can be made with \(\kappa\sim h/(2J)^{1/3}\).
+Indeed for each fixed positive multiple of \(h\), the scaled number sum tends to \(J\) by the preceding Riemann bounds.
+Bracket by two multiples on opposite sides and apply continuity.
+Convergence along any such bracketed root follows by the same scaled argument.
+Also \(\sum P_i(1-P_i)\sim V\kappa^3\int_p P(1-P)\to\infty\).
+
+\subsection{Exact number projection}
+
+In the orthonormal configurations with occupied pairs \(c^*_{i\uparrow}c^*_{-i\downarrow}\), use coefficients proportional to \(\prod_{i\in S}t_i\) for \(|S|=m\).
+Put \(\mathfrak e_j=\sum_{|S|=j}\prod_{i\in S}t_i^2\), \(R=\mathfrak e_{m-1}/\mathfrak e_m\), and let \(\mathbb E_{-}\) refer to a set \(S\) of size \(m-1\) with those squared weights normalized.
+For any even dispersion \(w\),
+\begin{equation}\label{projected}
+\begin{aligned} T_\Psi(w)&=2R\mathbb E_{-}\sum_{i\notin S}w_it_i^2,\\
+ \contact_\Psi&=\frac R V\mathbb E_{-}\Big(\sum_{i\notin S}t_i\Big)^2+\frac{m(m-1)}V. \end{aligned}
+\end{equation}
+Indeed the zero-total-momentum pair annihilator leaves a common \(S\), and the pair creation operators commute at distinct labels.
+Removing an up and a down from different pairs leaves two distinct unmatched labels.
+Their identities and the remaining full pairs uniquely determine the initial set and removals.
+Thus the other sectors are diagonal here and contribute exactly \(m(m-1)/V\).
+This is \(O(V\kappa^6)=o(s)\).
+
+For independent Bernoulli occupations of means \(P_i\), the squared weights are precisely the conditional law given the count.
+We have
+\[
+ R=1+o(1),\quad \Pr_-(i\in S)=(1+o(1))P_i,\qquad
+ \Pr_-(i,j\in S)\le O(1)P_iP_j\quad(i\ne j)
+\]
+uniformly.
+To see this, for total variance \(B\to\infty\) the centered characteristic function has modulus at most \(\exp(-2B\sin^2(z/2))\) for \(|z|\le\pi\).
+Near zero its log is \(-Bz^2/2+O(B|z|^3)\) by Taylor expansion of each centered Bernoulli factor, whose third absolute moment is at most its variance.
+Fourier inversion with \(z=y/\sqrt B\) gives mass \((1+o(1))/\sqrt{2\pi B}\) at any integer within a bounded distance of the mean.
+The domination is Gaussian and the estimates survive removal of up to two variables.
+Taking ratios gives all three assertions.
+
+\subsection{Cancellation at fixed particle number}
+
+Put \(A=d\kappa^2/2,\ Q_S=\sum_{i\notin S}t_i\).
+By \eqref{projected}, exactly
+\begin{equation}\label{square}
+\begin{aligned}  \frac{H_\Psi+g m(m-1)/V}{2R}
+ &=\mathbb E_{-}\sum_{i\notin S}(\varepsilon_it_i^2-2At_i)
+\\ &\quad +\frac{2VA^2}{g}-\frac{g}{2V}\mathbb E_{-}(Q_S-2VA/g)^2.        \end{aligned}
+\end{equation}
+Take \(\theta=0\) for the upper bound.
+In the first sum the cost of replacing the conditional probability of absence by \(1-P_i\) is \(o(V\kappa^5)\), since \(\sup_i|\varepsilon_i t_i^2-2At_i|=O(\kappa^2)\) and \(\sum P_i=m\).
+In the positive constant replace \(2/g\) by \([1/\varepsilon]_{L,\ne0}\), the sum omitting zero with divisor \(V\).
+The error is \(O(V\kappa^4/L)=o(V\kappa^5)\).
+The zero-mode first summand is \(O(\kappa^2)=o(V\kappa^5)\).
+The combined remaining sum divided by \(V\kappa^5\) tends to
+\[
+ F=\int_p\left(uP-d Z+\frac{d^2}{4u}\right).
+\]
+The combined integrand is \(O(u^{-2})\) at infinity and \(O(1/u)\) at zero.
+The discarded square is nonpositive in \eqref{square}.
+In fact it is negligible here.
+We have \(\sum t_i/V=2A/g+O(\kappa^3)\) by subtracting \(A/\varepsilon_i\) and applying the same integrable majorants to the remainder.
+Also \(\sum_{i\in S}t_i=O(m)\) deterministically.
+Hence the square costs \(O(V\kappa^6)\).
+
+To compute \(F\), let \(G(u)=(u-1-W)/2+d^2/(4u)\).
+The integrand of \(F\) is \(P+G\), and \(G'=P-d^2/(4u^2)\).
+The gap equation gives \(\int_p uG'=F\).
+Radial integration by parts also gives \(\int_p uG'=-(3/2)\int_p G\), with the boundary \(u^{3/2}G\) vanishing at both ends.
+Thus \(F=3J/5\).
+Since \(N\sim 2V\kappa^3J\), the variational principle yields
+\[
+                    \limsup E/E_F^0\le (6\pi^2 J)^{-2/3}.
+\]
+Strictness below 1 follows already from \(J>1/(6\pi^2)\).
+Relative to \(1_{u<1}\), the holes below 1 and excess above it match at equal offsets \(0<|u-1|<1\), while the radial weight \(\sqrt u\) is larger above and the further tail is positive.
+Appendix~\ref{cert} gives a sharper enclosure.
+
+\section{Reduction to Dirichlet cubes}\label{local}
+If each particle is localized independently with probabilities \(p\) and \(1-p\) on either side of a cut, even a coincident pair is separated with probability \(2p(1-p)\).
+Losing this fraction of the attraction in a transition region is expensive on the scale \(Nh^2\).
+We will choose a common shift and a smoothing width that depends on the other particles.
+
+Let \(E_D(\ell,n,a)\) be the minimum, over all spin splits of \(n\) particles, for a cube of \(\ell^3\) lattice sites with zero extension in the infinite lattice kinetic form and the original integral coupling.
+Set \(E_D(\ell,0,a)=0\) and write
+\[
+\begin{aligned} d_n^-&=\liminf_{\ell\to\infty}\inf_a
+     \frac{\ell^2 E_D(\ell,n,a)}{n^{5/3}},&\gamma_-&=\inf_{n\ge1}d_n^-,\\
+ d_n^+&=\limsup_{\ell\to\infty}\sup_a
+     \frac{\ell^2 E_D(\ell,n,a)}{n^{5/3}},
+ &\gamma_+&=\inf_{n\ge1}d_n^+ .\end{aligned}
+\]
+\begin{proposition}\label{red}
+Over all admissible joint sequences, including all choices of \(a\), the lower and upper limits satisfy
+\begin{equation}\label{reduction}
+\liminf E/s=\gamma_-,\qquad
+               \limsup E/s\le\gamma_+ .
+\end{equation}
+\end{proposition}
+We prove the proposition in the next three subsections.
+The remaining task will be to compare the two infima, which does not require convergence for each unbalanced sector.
+
+\subsection{Energy, momentum tails and nearby particles}
+
+The one-particle matrix has range two and uniformly bounded absolute row sums. Its hopping coefficients are \(-(1+a_j)\) and \(a_j/4\) at distances one and two, respectively, in direction \(j\). A Dirichlet state embeds with exactly the same energy in any sufficiently large periodic box.
+In formulas for that state one can take this auxiliary box arbitrarily large.
+In particular
+\begin{equation}\label{uniform}
+E_D(\ell,n,a)\ge c_7 n^{5/3}/\ell^2.
+\end{equation}
+To see this, use the floor weight of Section~\ref{lower} with any fixed \(0<x<x_*\) and \(b=\beta n^{1/3}/\ell\).
+Take \(\beta>0\) sufficiently small that \(b\le 2^{1/3}\beta\) lies in the range of strict negativity of the integral difference, uniformly in \(a\).
+In a large auxiliary box of volume \(V'\) the occupation at any momentum per spin is at most \(\ell^3/V'\), since the one-particle density matrix is bounded by the projection on the cube.
+Thus the subtracted low-mode term is at most \(C_8\ell^3 b^5\) after taking the auxiliary volume to infinity.
+Choose \(\beta\) smaller if needed to absorb it in \(x^2b^2 n/2\).
+This works for every spin split and every allowed \(n\ge1\).
+The one-particle Dirichlet trial with a product of first discrete sine modes gives \(d_1^+<\infty\), since \(\varepsilon\le2\varepsilon_0\).
+
+For the next estimates \(h\) denotes the global density scale, even in subboxes.
+Assume \(h\) is sufficiently small and suppose \(H_\Psi\le C_9 n h^2\), for a constant \(C_9\), on a Dirichlet cube or a periodic root with \(Lh\) sufficiently large.
+Write \(f=\varepsilon+h^2\), \(n_k\) as in \eqref{scalar}, \(A_*=\sum\sqrt{n_k}/\sum f_k^{-1}\).
+The contact estimate still gives \(T_\Psi(f)\le C_{10}nh\), independently of spin split.
+Completing the square in \eqref{scalar} yields
+\[
+ 2\sum f_k(\sqrt{n_k}-A_*/f_k)^2\le H_\Psi+nh^2,\qquad
+ V A_*^2\le C_{11}nh.
+\]
+In fact, \(2\sum f_k(\sqrt{n_k}-A_*/f_k)^2\) equals \(T_\Psi(f)-2(\sum\sqrt{n_k})^2/\sum f_k^{-1}\).
+Here \(g\sum f_k^{-1}\le2V\), and Cauchy--Schwarz gives \(A_*^2\sum f_k^{-1}\le n/2\).
+By the mesh shell estimate \([1_{|k|>P}/f^2]_L\le C_{12}/P\) for \(P\ge h\).
+Bounding \(\sqrt{n_k}\) by the sum of the absolute deviation and \(A_*/f_k\) gives \(O(nh^2/P^2+nh/P)\), hence
+\begin{equation}\label{tail}
+\sum_{|k|>P} 2n_k\le C_{13} n h/P.
+\end{equation}
+For Dirichlet states these are auxiliary-box estimates with constants uniform as its side tends to infinity.
+
+\paragraph{A counting estimate.} Use ordered particle coordinates \(X=(x_i)_{i=1}^n\) with the probability \(|\Psi(X)|^2\).
+Write \(d_i(X)\) for distance to the nearest other particle, including either spin, with torus distance at the root and \(+\infty\) for a singleton.
+For \(t\ge1\),
+\begin{equation}\label{count}
+\mathbb E\,\#\{i:d_i\le t\}\le C_{14}n (ht)^{3/4}.
+\end{equation}
+To prove it, randomly mark indices independently with probability \(1/2\).
+Each counted index has probability at least \(1/4\) of being unmarked with a marked neighbor.
+Conditional on all marked positions the remaining normalized state retains antisymmetry within each spin.
+The union of radius \(t\) balls around marked positions contains at most \(C n t^3\) sites.
+For an unmarked particle split its wave function into \(|k|\le P\) and the rest, at cost a factor two in squared norm.
+The low contribution summed over unmarked indices is at most twice the spin multiplicity times the trace of the momentum projection restricted to the union, hence \(O(nt^3P^3)\) for \(P\ge h\).
+The averaged high contribution is bounded by \eqref{tail} since it is the sum of one-coordinate momentum projections, integrated over the other positions.
+Take \(P=h^{1/4}t^{-3/4}\) for \(ht\le1\), and use the trivial bound otherwise.
+Random marking here is only a counting device.
+It does not condition the state used in energy localization.
+
+\subsection{A contact-preserving partition}
+
+A common sharp cut preserves collisions, but a hop of length one then changes the label with probability of order \(1/w\) for a shift interval of length \(2w\).
+To gain a power of the width, we interpolate the labels and exclude a small set of shifts near exact coincidences.
+
+Consider a side \(\ell\), an integer \(16\le w\le \ell/32\), and \(n\ge1\).
+We construct a partition of the squared norm into eight smaller boxes with common padded side \(\ell'=\lceil\ell/2\rceil+4w+6\).
+There is a continuum of choices of the cuts and a discrete label per particle.
+For one coordinate, place a cut at the midpoint plus a common uniform shift in \([-w,w]\).
+On a periodic root use two opposite cuts with this same shift, separating two half-circles.
+Take the signed distance \(y_i\) to the interface, positive on one of the two halves.
+It is 1-Lipschitz in the coordinate for fixed cut.
+The probability that \(|y_i|\le z\) is at most \(C z/w\) for every \(z>0\).
+
+Let \(b_0=w/(1000 n)\) and \(b_i=\min(w/16,\max(b_0,d_i))\).
+Assign a two-component nonnegative unit vector \(l(y_i/b_i)\), constant at the appropriate coordinate vector beyond \([-1,1]\).
+For example interpolate with sine and cosine of the angle \(\pi\,\min(1,\max(0,(1+y_i/b_i)/2))/2\).
+Multiply by a mask
+\[
+ M_i=1-\eta(d_i/b_0)\,\chi(|y_i|/b_0),
+\]
+where \(\eta,\chi\) are 1 on \([0,1]\), 0 on \([2,\infty)\), linear between.
+Interpret both at infinity by their limit.
+Form the tensor product of the \(M_i l_i\) and normalize in squared norm over the common shift and all labels.
+The set of shifts where any mask differs from one has probability at most \(4nb_0/w\) for either cutting convention. The norm before normalization is therefore between \(1/2\) and 1.
+When \(x_i=x_j\), the two labels must agree in every nonzero component.
+Indeed \(d_i=d_j=0\), so both label vectors are deterministic wherever the masks survive.
+Take a tensor product for the three coordinates with independent shifts.
+Denote the resulting real normalized vector by \(F(X)\).
+
+Every component is supported on assignments to eight boxes of side at most \(\ell'\) by the shift and width bounds.
+Same-spin permutations relabel the slots equivariantly.
+For fixed labels the localized function \(F_{\rm labels}(X)\Psi(X)\) is antisymmetric within each assigned spin and box.
+It may therefore be tested against the sum of the corresponding Dirichlet ground energies, even for overlapping padded boxes, by relaxing the antisymmetry between different groups.
+The expectation of a contact between different labels is exactly zero. A root box crossing the periodic seam unwraps isometrically for the range-two hops since \(\ell'<\ell-2\) at the scales used below.
+At sublevels, zero extension preserves all diagonal kinetic terms.
+
+\paragraph{Kinetic cost.} A hop can change the nearest-neighbor distance of several particles. We account for all of them.
+Write \(D_i=\max(1,b_0,d_i)\).
+For single-coordinate lattice hops of length at most 2, summed over particles and the bounded set of allowed hop vectors \(e\), we have
+\begin{equation}\label{changes}
+\sum_{j,e}\|F(X+e_j)-F(X)\|^2
+       \le C_{15}\sum_i\left(w^{-2}+\frac{1}{w D_i}\right).
+\end{equation}
+In this notation \(X+e_j\) moves particle \(j\) by \(e\).
+The sum is restricted to edges on which both endpoint amplitudes can be nonzero.
+In a zero-extended box no edge to an exterior point contributes to the localization error.
+To verify \eqref{changes}, for a single hop at most a bounded number of slots change.
+Besides the moving particle, any changed slot has the mover as a nearest neighbor at one endpoint. To bound their number, take shortest displacement vectors from the moving particle to these neighbors at each endpoint. Split the vectors into finitely many cones of aperture less than \(\pi/3\), and compare two vectors in the same cone.
+Their endpoints would be closer than the longer length.
+This also works on the torus since taking a shorter representative can only reduce the endpoint distance.
+Zero-distance ties have multiplicity at most two by Pauli exclusion.
+
+For any changed slot both distance and signed coordinate vary by at most 2.
+Its mean squared label change is \(O(1/(w\max(1,b_i)))\).
+For \(b_i>4\) the difference is \(O(1/b_i)\) on an event of probability \(O(b_i/w)\), by the Lipschitz interpolation and the comparable widths.
+For \(b_i\le4\) use a bounded difference on a strip of width at most 8.
+Mask changes satisfy the same estimate. If one is active then \(d_i\le2b_0+2\), and the identical strip argument applies at width \(b_0\).
+Telescoping the product over the changed slots and normalizing cost bounded factors. The upper truncation at \(w/16\) contributes at most \(O(w^{-2})\) per changed slot.
+
+When a neighbor distance changes, either at the starting or ending configuration that distance is the distance to the mover.
+The mover's nearest distance is at most that distance, up to an additive 2 at the other endpoint.
+More precisely, if the relation holds at the new endpoint, the old distance of the mover is at most the old distance of the changed neighbor plus 4.
+Thus \(D_j\le D_i+4\le5D_i\) for a changed neighbor \(i\) of the moving particle \(j\).
+Summing proves \eqref{changes}.
+
+For any off-diagonal hopping element the partition changes its factor by \(-\|F(X')-F(X)\|^2/2\).
+Taking absolute values and \(2|\Psi(X)\Psi(X')|\le|\Psi(X)|^2+|\Psi(X')|^2\) controls both hopping signs.
+Contact stays exact.
+Integrating \eqref{count} against \(t^{-2}dt\) from \(\max(1,b_0)\) upward and using \eqref{changes} yields
+\begin{equation}\label{partition}
+H_\Psi \ \ge\ \mathbb E_F \sum_{\alpha=1}^8 E_D(\ell',n_\alpha,a)
+   - C_{16} n\left(w^{-2}+\frac{h^{3/4}}w(n/w)^{1/4}\right).
+\end{equation}
+Here \(\mathbb E_F\) averages with the localized squared norms including shifts, \(\sum n_\alpha=n\), and the empty energy is zero.
+Specifically the expectation of \(\sum_i D_i^{-1}\) equals the integral of the expected count in \eqref{count} against \(t^{-2}dt\) from \(\max(1,b_0)\) to infinity.
+It is bounded by \(4 C_{14} n h^{3/4}\max(1,b_0)^{-1/4}\).
+This estimate only requires the stated low-energy hypothesis.
+In particular it has no factor \(1/h\) from lost contacts.
+
+\subsection{Iteration of the affine bound and tiling}
+
+Fix \(0<b<\gamma_-\), \(\mu=5b/3,\ p=2b/3\), and choose a large fixed \(R_0\).
+We seek the affine lower bound
+\[
+                 E_D(\ell,n,a)\ \ge\ \mu h^2 n-p h^5\ell^3
+\]
+up to a small extra pressure.
+The right side is tangent to \(b n^{5/3}/\ell^2\) at \(n=(h\ell)^3\).
+For \(R=h\ell\in[R_0,2R_0]\), all \(n\le C_{17}(2R_0)^3\) satisfy the bound for sufficiently small \(h\), by the finite list of liminf definitions and \(b<\gamma_-\).
+Larger \(n\) satisfy it by \eqref{uniform} with \(C_{17}\) large enough.
+The remaining argument is uniform in the root size.
+
+Above this scale use \(w=\lfloor\ell R^{-1/5}\rfloor\) and the padded side in \eqref{partition}.
+For \(R_0\) large and \(h\le1\), \(R'=h\ell'\) lies in \([R/2,3R/4]\), and \(8(\ell'/\ell)^3\le1+C_{18} R^{-1/5}\).
+Continue until the first \(R\le2R_0\).
+For a Dirichlet minimizing state only \(n\le C_{17}R^3\) and energy at most \(\mu h^2 n\) need cutting, by \eqref{uniform} and the desired affine inequality.
+The root has \(n=R^3\) and may be handled by exactly the same test, without \eqref{uniform}.
+The error in \eqref{partition} divided by \(nh^2\) is at most
+\[
+ C_{19}\left((wh)^{-2}+n^{1/4}(wh)^{-5/4}\right)
+ \le C_{20}(R^{-8/5}+R^{-1/4}).
+\]
+If the affine bound holds in the child cubes with pressure coefficient \(p'\), the sum of the linear terms is \(\mu h^2n\) and the pressure contribution is \(-8p'h^5(\ell')^3\).
+Since \(n\le C_{17}R^3\), the parent bound follows with pressure coefficient
+\[
+ p'(1+C_{18}R^{-1/5})+C_{21}R^{-1/4}.
+\]
+Both powers sum geometrically going up the tree, since the side shrinks by a factor at most \(3/4\).
+The product is bounded by the exponential of the corresponding sum.
+Thus the final pressure is at most \(p+O_b(R_0^{-1/5})\), independent of the number of levels.
+The periodic root has \(Lh\to\infty\), so it is above the base eventually.
+At that root \(h^5L^3=s\).
+Letting first the joint limit run, then \(R_0\to\infty\), then \(b\uparrow\gamma_-\), proves \(\liminf E/s\ge\gamma_-\).
+
+\paragraph{Tiling along a minimizing sequence.} Fix \(n\).
+Along sides and regulators approaching \(d_n^-\), tile a periodic root with an even number of copies of the Dirichlet cube separated by a gap of two sites in each direction (pitch \(\ell+2\)).
+Use each spin assignment and its reversal equally.
+Wedge the disjointly supported states within each spin.
+Local particle numbers are fixed, cross expectations vanish and total energy is at most the sum of the cell energies.
+Let the even number of cells per side tend to infinity.
+The normalized cost in units of \(s\) is at most \((1+2/\ell)^2\ell^2 E_D/n^{5/3}\).
+This proves the reverse liminf inequality.
+
+\paragraph{Tiling arbitrary boxes.} Fix \(0<\delta<1\), and use \(\ell=\lfloor(1-\delta)n^{1/3}/h\rfloor\).
+The number of available pitch cells is eventually greater than \(N/n+2\) since \(Lh\to\infty\).
+Use \(2\lfloor N/(2n)\rfloor\) such cells in balanced pairs.
+The remaining even number below \(2n\) fits in one more cube with energy \(O_n(\ell^{-2})\), using finitely many low Dirichlet sine modes and dropping the nonpositive interaction.
+This is \(o(s)\) for fixed \(n,\delta\).
+The upper limit is at most \(d_n^+/(1-\delta)^2\).
+Take \(\delta\downarrow0\) and the infimum over \(n\).
+This completes \eqref{reduction}.
+All auxiliary finite-particle systems here have zero extension and the integral coupling.
+No two-body box retuning appears in \eqref{reduction}.
+
+\section{Balanced cubes and simultaneous contacts}\label{matrix}
+\begin{proposition}\label{fixed}
+For each \(m\ge1\) the limit \(\lambda_m\) in \eqref{character} exists, is finite and is independent of the sequence of regulators in \(\cube\).
+\end{proposition}
+We prove the proposition in Sections~\ref{matrix}--\ref{glue}.
+At fixed population it is enough to transfer a single sequence of almost optimal states between lattices.
+For this purpose we first choose actual minimizers with a useful matrix order bound.
+That bound will make the cost of excising simultaneous contacts tend to zero.
+
+\subsection{Choosing a positive ground matrix}
+Set \(b=1/\ell\) on the original mesh and place the cube at physical coordinates \(b\{1,\ldots,\ell\}^3\).
+Let \(A\) be the one-particle zero-extension matrix with dispersion \(b^{-2}\varepsilon\), \(T=d\Gamma_m(A)\), and \(N_x=d\Gamma_m(|x\rangle\langle x|)\) on the spinless exterior space \(\mathcal K=\bigwedge^m\mathbb C^{\ell^3}\), with site vectors orthonormal.
+All matrices in this definition are real symmetric. A two-spin wave function is a Hilbert--Schmidt matrix \(X\) on \(\mathcal K\), with rescaled Hamiltonian
+\[
+  \mathcal L(X)=TX+XT-g b^{-2}\sum_x N_x X N_x.
+\]
+Its ground eigenvalue \(\lambda_b=b^{-2} e_m(\ell,a)\) lies in \([0,C_m]\) by \eqref{uniform} and the finite sine-mode trial.
+Here the particle labels of the two spin species use the same ordered site basis, so right multiplication involves the transpose of a real symmetric matrix.
+The map respects adjoints, so a nonzero Hermitian ground eigenmatrix exists by taking Hermitian and skew-Hermitian parts.
+Replacing it by its absolute value preserves its norm and kinetic energy.
+In its eigenbasis each contact trace is \(\sum_{ij}\lambda_i(X)\lambda_j(X)|(N_x)_{ij}|^2\), which can only increase.
+Thus one may take \(X\ge0,\ \|X\|_{\rm HS}=1\).
+This is the spin-reflection argument of~\cite{Lieb}.
+We need neither uniqueness nor a sign restriction on the hopping matrix elements.
+
+The exterior-power supersolution in~\cite[Eq.~(2.6)]{Goto} gives a lower energy bound by pairing with a positive ground matrix.
+For the comparison here we need an upper bound on that matrix in operator order.
+Using only the resolvent \((1+A)^{-1}\) in the exterior power below would give \(A-(1+A)=-1\), with no control on the large eigenvalues of \(A\).
+We add a fractional power.
+Its exponent must exceed \(3/2\) for the diagonal estimate and be less than \(2\) to give a growing term in \eqref{growth}.
+
+\subsection{A one-particle comparison operator}
+
+There is a constant \(c_*>0\) independent of the box and regulator, for all sufficiently small \(b\), such that
+\begin{equation}\label{diag}
+D=(1+A)^{-1}+c_*(1+A)^{-7/4},
+ \qquad D_{xx}\le 2b^2/g\quad\text{for every site}.
+\end{equation}
+For the first term the diagonal of the inverse compression is at most the diagonal of the full-space inverse.
+This follows by restricting the supremum in the quadratic variational formula for the inverse.
+The latter diagonal is
+\(b^2[1/(\varepsilon+b^2)]=2b^2/g-b^3/(4\pi)+o(b^3)\).
+For the correction we prove
+\begin{equation}\label{spectral}
+\langle x,1_{A\le t}x\rangle \le C b^3 t^{3/2}\qquad(t>0).
+\end{equation}
+The rescaled operator is a sum of three nonnegative one-coordinate operators each dominating the rescaled zero-extension nearest-neighbor Laplacian in its coordinate.
+For a normalized one-dimensional vector in the spectral subspace up to \(t\), the unscaled sum of squared differences, including the zero extension, is at most \(b^2t\).
+Telescoping \(|u_j|^2\) from outside the interval and using Cauchy--Schwarz gives \(\max|u_j|^2\le2b\sqrt t\).
+This bounds the diagonal of each one-dimensional spectral projection.
+The projection of the sum is dominated by the tensor product of these projections since the operators act on separate factors.
+This proves \eqref{spectral}, also at the boundary.
+Dyadic summation for \(1+A\) gives \(((1+A)^{-7/4})_{xx}\le C b^3\), proving \eqref{diag}.
+
+\subsection{Exterior-power domination}
+
+Put \(Y=\bigwedge^m D>0\).
+For a site vector \(u\), write \(p=D^{-1/2}u,\ q=D^{1/2}u\).
+Conjugating a one-body number operator by the exterior power gives
+\[
+ Y^{-1/2}N_x Y^{1/2}=c^*(p)c(q),\qquad
+ Y^{-1/2}N_x Y N_x Y^{-1/2}
+   \le \|q\|^2 c^*(p)c(p).
+\]
+The difference is \(c^*(p)c^*(q)c(q)c(p)\ge0\).
+This inequality is essential when \(m>1\).
+By \eqref{diag}, summation, and commutation of \(D\) and \(A\),
+\begin{equation}\label{growth}
+Y^{-1/2}\mathcal L(Y)Y^{-1/2}
+ \ge 2d\Gamma_m(A-D^{-1})
+ \ge c_{22}\,d\Gamma_m((1+A)^{1/4})-2m .
+\end{equation}
+Indeed \(\sum_x |p_x\rangle\langle p_x|=D^{-1}\) with \(p_x=D^{-1/2}|x\rangle\), and for a spectral value \(t\) of \(A\),
+\[
+ t-D(t)^{-1}=-1+\frac{c_*(1+t)^{1/4}}{1+c_*(1+t)^{-3/4}} .
+\]
+
+Let \(\Lambda\) be the largest eigenvalue of \(Y^{-1/2}XY^{-1/2}\), with unit eigenvector \(v\).
+Then \(Z=\Lambda Y-X\ge0\) and \(Z Y^{-1/2}v=0\).
+At this null vector the kinetic anticommutator of \(Z\) has zero expectation and its interaction has nonpositive expectation.
+More precisely, with \(u=Y^{-1/2}v\),
+\[
+ \Lambda\langle u,\mathcal L(Y)u\rangle-\lambda_b\Lambda
+ =\langle u,\mathcal L(Z)u\rangle
+ =-gb^{-2}\sum_x\|Z^{1/2}N_xu\|^2\le0 .
+\]
+Consequently
+\[
+ \langle v,Y^{-1/2}\mathcal L(Y)Y^{-1/2}v\rangle\le\lambda_b .
+\]
+Here we used \(\Lambda>0\) and the eigenmatrix equation.
+By \eqref{growth}, a projection \(P\) onto states with every \(A\)-eigenvalue at most a fixed \(M_m\) has \(\|Pv\|^2\ge1/2\), by choosing \(M_m\) large.
+Positivity gives \(Y^{-1/2}XY^{-1/2}\ge\Lambda |v\rangle\langle v|\), whereas its compression to \(P\) has norm at most \((1+M_m)^m\|X\|_{\rm op}\le (1+M_m)^m\).
+This proves
+\begin{equation}\label{dominate}
+0\le X\le C_m Y.
+\end{equation}
+All constants here may depend on the fixed population.
+No estimate in \eqref{reduction} requires them to be uniform in \(m\).
+
+\subsection{Double-contact probability and the endpoint logarithm}
+
+In ordered coordinates extend \(X\) by zero off the antisymmetric subspace.
+Then \eqref{dominate} implies \(0\le X\le C_m D^{\otimes m}\) on the whole tensor space, since the antisymmetrizer commutes with \(D^{\otimes m}\).
+The squared entries of this extended matrix give the normalized ordered-coordinate probability.
+For any cube \(Q\) of physical side at most \(C r\), \(b\le r\le1\), with multiplication projection \(P_Q\), we have
+\begin{equation}\label{hs}
+\|P_Q D P_Q\|_{\rm HS}\le C' r^2,\qquad \|D\|_{\rm HS}\le C'.
+\end{equation}
+Indeed split at \(1+A=r^{-2}\).
+By \eqref{spectral} the low part of \(D\) has site diagonal at most \(C b^3/r\), and the square of the high part has site diagonal at most \(C b^3 r\), by geometric summation.
+There are at most \(C'(r/b)^3\) sites in the cube.
+Bound the low compression by its trace and the squared high Hilbert--Schmidt norm by the trace of the compressed square.
+For the unrestricted bound sum the diagonal of \(D^2\) over the box.
+
+For projections \(P,Q\) on ordered up and down positions respectively, factor \(X=Y_0^{1/2}F Y_0^{1/2}\), \(Y_0=D^{\otimes m}\), \(0\le F\le C_m\).
+Hilbert--Schmidt Cauchy--Schwarz (or Schatten Hölder with exponents 4 and 4) gives
+\begin{equation}\label{compress}
+\Pr(P,Q)=\|PXQ\|_{\rm HS}^2
+          \le C_m^2\|P Y_0 P\|_{\rm HS}\|Q Y_0 Q\|_{\rm HS}.
+\end{equation}
+For example, \(\|P Y_0^{1/2}\|_4^2=\|P Y_0 P\|_{\rm HS}\), which explains why no squaring of the matrix order bound is required.
+We use coordinate multiplication projections.
+If one specified unlike-spin pair is within \(r\), a cover by \(O(r^{-3})\) cubes of side \(O(r)\) places both particles in the same enlarged cube.
+With two disjoint unlike pairs the cost is \(O_m(r^{-6}r^8)\) by \eqref{hs}--\eqref{compress}.
+With one shared particle it is \(O_m(r^{-3}r^6)\), since all three then fit in one enlarged cube.
+Taking the finite union, for the second smallest unlike-pair distance \(s_2\) (infinity if there is only one),
+\begin{equation}\label{two}
+\Pr(s_2\le r)\le C_m r^2,\qquad b\le r\le1.
+\end{equation}
+This is precisely a borderline exponent. A cutoff on one annulus alone need not have small cost.
+
+\paragraph{The logarithmic cutoff.} Choose \(0<\delta<1/8\), let \(\zeta=0\) for \(s_2\le\delta^2\), \(\zeta=1\) for \(s_2\ge\delta\), and interpolate by \(\log(s_2/\delta^2)/|\log\delta|\).
+For a fixed \(\delta\) take \(b<\delta^2/8\).
+For \(m=1\) set \(\zeta=1\).
+Otherwise the second order statistic is Lipschitz in the maximum norm on the list of distances, so each hop changes \(s_2\) by at most \(2b\).
+For the normalized ground state \(\Psi_b\) above, set \(\Phi_b=\zeta\Psi_b\).
+Its norm squared is at least \(1-C_m\delta^2\), and
+\begin{equation}\label{cutoff}
+\left|\mathcal E_b(\Phi_b)-\lambda_b\|\Phi_b\|^2\right|
+                  \le C_m/|\log\delta|,
+\end{equation}
+where \(\mathcal E_b\) is the full rescaled energy.
+Subtract the real part of \(\langle\zeta^2\Psi_b,H_b\Psi_b\rangle\) from the cut energy.
+The remaining hopping sum contains \(-(\zeta(X)-\zeta(X'))^2/2\) times the matrix element and the cross product.
+On each dyadic shell of radii \(r\) meeting \([\delta^2/2,2\delta]\), the squared difference is \(O(b^2/(r^2|\log\delta|^2))\).
+The hopping scale is \(O(b^{-2})\), the mass is \(O_m(r^2)\) and there are \(O(|\log\delta|)\) shells.
+This proves \eqref{cutoff} for either hopping sign.
+In particular the removal is made on an eigenstate, before any limit of states is taken.
+
+\section{Comparison on one contact diagonal}\label{transfer}
+After the cutoff we can work locally with at most one unlike pair.
+The two lattice spacings to be compared need not be commensurable.
+We pass through a common Fourier representation in which the divergent terms cancel before the limit.
+
+\subsection{The shifted form and its minimizing decomposition}
+This section works on the full physical lattice \((b\mathbb Z^3)^n\), \(n=2m\) fixed.
+All functions in finite cubes are extended by zero.
+We switch from counting norm to \(b^{3n}\)-weighted squared norm, dividing amplitudes by \(b^{3n/2}\).
+Use the Fourier transform \(b^{3n}\sum_X e^{-ipX}u(X)\) on the product of zones \(\mathcal B_b=[-\pi/b,\pi/b)^3\), with inverse measure \(dp/(2\pi)\) in every coordinate.
+Fourier functions are compared by zero extension to Euclidean momentum space.
+Grid shifts inside a Fourier formula are taken modulo the zone.
+Denote by \(K_b=1+\sum_i b^{-2}\varepsilon(bp_i)\) the shifted free kinetic operator.
+It is comparable to \(1+|p|^2\) on these zones uniformly.
+Write \(K=1-\sum_i\Delta_i\) on continuum coordinates.
+
+A pair label \(\alpha\) denotes two opposite spins, relabeled 1 and 2 in the following formulas.
+Write \(\tau u=u(x,x,x_3,\ldots)\) with the \(b^{3(n-1)}\) squared norm on the diagonal.
+Then the shifted single-contact form is
+\[
+ q_{b,\alpha}(u)=\|K_b^{1/2}u\|^2-gb\|\tau u\|^2 .
+\]
+Indeed the contact in physical units is \(g b^{-2}\) times the coincidence probability.
+For \(G_b=K_b^{-1}\tau^*\), in variables \(P=p_1+p_2,\ z=(p_3,\dots,p_n)\) the transform of \(G_b f\) is \(\widehat f(P,z)/K_b(p_1,p_2,z)\).
+Define \(e_b(p)=b^{-2}\varepsilon(bp)\), \(M=1+\sum_{j=3}^n e_b(p_j)\), and the charge multiplier
+\[
+ D_b(P,z)=\frac1{gb}-\int_{\mathcal B_b}
+  \frac{d^3p}{(2\pi)^3}\frac1{M+e_b(p)+e_b(P-p)}.
+\]
+In particular \(1/(gb)=\int_{\mathcal B_b}(2e_b(p))^{-1}d^3p/(2\pi)^3\).
+Since \(\tau G_b=(gb)^{-1}-D_b\), expansion of the square gives, for any decomposition \(u=w+G_b f\),
+\begin{equation}\label{split}
+\|K_b^{1/2}w\|^2+\langle f,D_b f\rangle
+      = q_{b,\alpha}(u)+(gb)^{-1}\|f-gb\,\tau u\|^2 .
+\end{equation}
+The minimizing split has \(f=gb\,\tau u\).
+This avoids taking a singular continuum trace of a generic function.
+
+\subsection{Uniform estimates and the limit multiplier}
+
+With \(B=M+2e_b(p)\), \(B'=M+2e_b(P-p)\), write \(D_b\) as the sum of the integrals of two nonnegative functions
+\begin{equation}\label{subtract}
+\frac1{2e_b(p)}-\frac1B,\qquad
+ \frac{(B-B')^2}{2BB'(B+B')}.
+\end{equation}
+The identity follows by averaging \(1/B\) with \(1/B'\).
+The first integral is comparable to \(\sqrt M\). For the lower bound integrate inside a ball of radius \(c_n\sqrt M\) in the zone, possible since \(M\le C_n b^{-2}\) for \(b\le1\).
+The upper bound follows by radial comparison with \(C M/(|p|^2(M+|p|^2))\).
+
+When \(|P|\ge\sqrt M\), the ball \(|p|\le c|P|\) with sufficiently small \(c>0\) has \(B'-B\ge c'|P|^2\) by torus distance and comparability.
+On that ball the second integrand is at least \(c''/|P|^2\).
+For its upper bound when \(P\ne0\), on \(|p|\le2|P|\) integrate \((1/B+1/B')/2\), costing \(O(|P|)\) by radial integration about both centers.
+On the rest the torus distances are comparable to \(|p|\), and \(|B-B'|\le C |P||p|\) by evenness, periodicity and \(|\nabla e_b(q)|\le C|q|\) in shortest representatives.
+The resulting \(O(|P|^2 |p|^{-4})\) integrates to \(O(|P|)\).
+The second term is zero for \(P=0\).
+Thus
+\begin{equation}\label{coercive}
+c_n(1+|P|^2+|z|^2)^{1/2}\le D_b(P,z)\le C_n(1+|P|^2+|z|^2)^{1/2}.
+\end{equation}
+On compact momentum sets it tends uniformly to \(D_\infty\), given by the same subtracted formulas \eqref{subtract} on \(\mathbb R^3\) with \(e(p)=|p|^2\).
+This follows by cutting out \(|p|<\eta\) in the first integral (cost \(O(\eta)\)), using local uniform convergence elsewhere and the uniform inverse-fourth-power tails on compacts of \((P,z)\).
+It is independent of the regulator.
+
+Also \(\|G_b\|_{2\to2}\le C_n\) since the integral of the squared inverse denominator in \(p\) is bounded by \(\int_p(1+c|p|^2)^{-2}\).
+Strong \(L^2\) convergence of charge Fourier transforms implies strong \(L^2\) convergence of \(G_b f_b\) to \(G f=K^{-1}\tau^* f\).
+First use continuous compact Fourier data, splitting off \(|p|>R\) by this same tail bound, then approximate general data using the uniform norm.
+For bounded \(P\) and bounded \(p\) the modular addition is ordinary addition eventually.
+
+The limiting form we use is defined directly on sums
+\[\begin{gathered}
+ u=w+G f,\qquad w\in H^1,\quad f\in H^{1/2}(\mathbb R^{3(n-1)}),\\
+ \qquad q_\alpha(u)=\|K^{1/2}w\|^2+\langle f,D_\infty f\rangle .
+\end{gathered}\]
+The split is unique, since for any nonzero \(f\) the \(H^1\) norm squared of \(G f\) contains a divergent integral of \(1/K\) over the relative momentum.
+This is a single-pair assertion.
+We need no closedness hypothesis for a many-pair continuum Hamiltonian.
+
+For clarity, the multiplier has the explicit value
+\[
+ D_\infty(P,z)=\frac1{8\pi}\sqrt{\frac{1+|z|^2}{2}+\frac{|P|^2}{4}} .
+\]
+Indeed integrate \eqref{subtract} on a ball of radius \(R\) and complete the square in the denominator \(1+|z|^2+|p|^2+|P-p|^2\).
+Translating the massive reciprocal to the center of the ball changes its integral by \(O_{P,z}(R^{-1})\).
+To see this, differentiate the integral with respect to translation.
+The first derivative vanishes at zero by symmetry, and the second derivative is a surface integral of a gradient of size \(O_{P,z}(R^{-3})\).
+This argument also justifies replacing the two averaged reciprocals by one.
+The radial subtraction with \(\sigma^2=(1+|z|^2)/2+|P|^2/4\) gives
+\((4\pi^2)^{-1}\int_0^\infty \sigma^2/(r^2+\sigma^2)\,dr=\sigma/(8\pi)\).
+
+\subsection{Compactness, recovery and multiplication}
+
+For \(s\in\mathbb R\), convergence in \(H^s\) below means convergence of the zero-extended Fourier transforms in squared norm with weight \((1+|p|^2)^s\) in the appropriate dimension.
+We call a decomposition strongly convergent if the regular part converges in \(H^1\) and the charge in \(H^{1/2}\).
+
+\paragraph{Compactness.} If \(u_b\) have support in a common bounded region and \(q_{b,\alpha}(u_b)\) stays bounded, a subsequence converges strongly in \(L^2\) to \(u\) in the above domain, and \(q_\alpha(u)\le\liminf q_{b,\alpha}(u_b)\) along that convergent subsequence.
+
+The minimizing charges in \eqref{split} have bounded \(H^{1/2}\) Fourier norm by \eqref{coercive} and bounded physical support.
+Their transforms are uniformly bounded and equicontinuous on compact sets by the physical \(L^1\) bound and bounded first moments.
+The Fourier tail is uniformly small in \(L^2\).
+The regular parts have bounded \(H^1\) norms, so the full functions have bounded \(L^2\) norms and small Fourier tails by convergence of the singular parts.
+Physical support now gives the same compactness argument for the full functions.
+Lower semicontinuity follows by restriction to compact frequency sets in \eqref{split} then exhaustion.
+The free analogue uses \(f=0\) and \(q_{b,0}=\|K_b^{1/2}u\|^2\).
+
+\paragraph{Recovery.} On any sequence of meshes tending to zero with arbitrary regulators in \(\cube\), take \(w_b,f_b\) by Fourier restriction of the limiting data.
+They converge strongly in the indicated \(H^1,H^{1/2}\) norms (in this discussion, norms of zero-extended transforms with the usual polynomial weights).
+For any such strongly convergent split, \(w_b+G_b f_b\to u\) in \(L^2\) and the limsup of the shifted form is at most \(q_\alpha(u)\) by \eqref{split}--\eqref{coercive}.
+No sampling of the \(1/|x_1-x_2|\) singularity is involved.
+
+\paragraph{Smooth multipliers.} Multiplication by a fixed smooth compactly supported function \(\eta\) preserves strong convergence of splits.
+On the lattice and in the limit one may take the new charge to be \(\eta_{\rm diag} f\), and the regular part is
+\begin{equation}\label{commute}
+\eta w + K^{-1}[K,\eta] G f
+\end{equation}
+with the corresponding \(b\) subscripts on the lattice.
+This identity follows by applying \(K\) distributionally, using \(\eta\tau^*=\tau^*\eta_{\rm diag}\).
+If \(\eta\) vanishes on the pair diagonal only the regular part remains.
+
+To justify the convergence, observe that multiplication by a sampled smooth compact function is uniformly bounded on the indicated Fourier Sobolev spaces.
+Its convolution kernel is the periodization of the rapidly decaying continuum Fourier transform, by Fourier series on the zone.
+The polynomial weight ratio is bounded by a constant times the corresponding power of one plus the shortest displacement, so the weighted kernel has uniformly bounded \(L^1\) norm.
+Strong convergence follows first for compact smooth Fourier data (tails from rapid decay), then by density.
+
+The commutator \([K_b,\eta]\) is uniformly bounded from \(H^1\) to \(L^2\). In each pair of opposite hops subtract the unshifted vector from the two shifted values.
+The remaining coefficient of the unshifted value is a second difference of \(\eta\) divided by \(b^2\), bounded uniformly.
+The other terms use first differences of \(\eta\) and the vector divided by \(b\), with the latter bounded in \(L^2\) by the Fourier \(H^1\) norm.
+The adjoint gives \(L^2\to H^{-1}\).
+On compact smooth Fourier data convergence follows from the preceding multiplier argument and convergence of the kinetic symbols on compacts, with the global quadratic bound controlling tails.
+Density proves strong \(H^{-1}\) convergence for strongly converging \(L^2\) inputs.
+Finally \(K_b^{-1}\) maps \(H^{-1}\) to \(H^1\) uniformly and converges on such inputs by the same compact-frequency test.
+These arguments also cover smooth functions equal to constants outside compact sets.
+They prove \eqref{commute} with strong convergence, including cancellation of two regular parts when the limiting function vanishes.
+
+\section{Reconstruction on a different mesh}\label{glue}
+The partition used below has an energy cost that may grow as the contact neighborhoods shrink.
+We retain the full correction on both meshes.
+Its common limit will cancel in the comparison.
+
+\subsection{A partition adapted to the contact diagonals}
+Take a sequence realizing the lower accumulation value \(\lambda_-=\liminf_{\ell\to\infty}\inf_a\ell^2 e_m(\ell,a)\) for this fixed \(m\).
+Work first at fixed \(\delta\) in \eqref{cutoff}.
+Choose an arbitrary padding \(\eta_0>0\) for the physical unit cube in every direction.
+We will compare with any sequence of grids in the padded cube, with spacing tending to zero and any admissible regulators.
+
+Use a smooth real partition of squares \(\chi_0^2+\sum_\alpha\chi_\alpha^2+\chi_*^2=1\) on the full ordered space.
+In a neighborhood of the compact set
+\[
+ S=\{X\in [0,1]^{3n}:s_2(X)\ge\delta^2\}
+\]
+the last cutoff vanishes.
+On a slightly larger compact neighborhood inside the padded cube, the support of \(\chi_0\) misses all unlike diagonals and the support of each \(\chi_\alpha\) misses every other unlike diagonal, by a positive distance.
+In particular the pair labels are assigned to ordered unlike-spin index pairs, and the partition can be chosen equivariant under same-spin permutations.
+
+Here is an explicit choice.
+Take nested invariant open neighborhoods of \(S\) with compact closure inside the padded region where \(s_2>\delta^2/2\).
+Choose a smooth invariant \(\theta\) equal to zero on the smaller neighborhood and \(\pi/2\) outside the larger one, with values in \([0,\pi/2]\).
+Let \(b_\alpha\) be a smooth bump of the squared distance for pair \(\alpha\), equal to one up to distance \(\delta^2/8\) and zero from distance \(\delta^2/4\) onwards.
+Set \(b_0=\prod_\alpha(1-b_\alpha)\).
+Define
+\[
+ \chi_*=\sin\theta,\qquad
+ \chi_i=\cos\theta\,\frac{b_i}{(b_0^2+\sum_\alpha b_\alpha^2)^{1/2}}
+ \quad (i=0\text{ or a pair}).
+\]
+The denominator never vanishes, and where \(\cos\theta\ne0\) at most one pair bump is nonzero.
+Choose a smooth invariant \(\eta\) equal to one near \(S\) and supported strictly inside the smaller neighborhood.
+The invariant cutoffs can be obtained by averaging over the finite permutation group.
+For \(m=1\) the restriction on \(s_2\) is void.
+
+\subsection{The signed localization correction}
+Let \(q_b\) be the full \(n\)-particle shifted form on zero-extended states.
+The exact partition identity is
+\[
+ \sum_j q_b(\chi_j u_b)= q_b(u_b)+ I_b(u_b),
+\]
+where \(I_b\) is the hopping correction with the factor \(-\tfrac12\sum_j(\chi_j(X')-\chi_j(X))^2\) on each off-diagonal element.
+The label \(j\) runs over the free, pair and last cutoffs.
+The correction is bounded by \(C_{\delta,\eta_0,m}\|u_b\|^2\) and for strongly convergent full functions it converges to
+\[
+                 I(u)=\int |u|^2\sum_j|\nabla\chi_j|^2 .
+\]
+Indeed a fixed finite hop tends strongly to the identity by the Fourier multiplier of translation, the smooth squared differences divided by \(b^2\) converge uniformly to the squared directional derivatives, and the second moments of the real hopping coefficients give the unit quadratic symbol in every coordinate.
+More explicitly the coefficients per sign at steps 1 and 2 are \(-(1+a_j)\) and \(a_j/4\) before scaling, giving \(-[-(1+a_j)+4(a_j/4)]=1\).
+The physical coordinates have three components for each particle, and the coefficients above are for one component at a time.
+This also proves convergence for varying \(a\).
+Products with the bounded smooth coefficients converge as in Section~\ref{transfer}.
+These identities apply to ordered functions without separate antisymmetry.
+
+\subsection{Lower semicontinuity on the original mesh}
+Apply the partition to \(\Phi_b\) from \eqref{cutoff}.
+The last piece vanishes and every other piece has just the corresponding shifted one-pair or free form.
+These are nonnegative by \eqref{split}--\eqref{subtract}, so each is bounded, with constants allowed to depend on the fixed cutoffs.
+Extract simultaneous subsequences by Section~\ref{transfer}.
+Since \(\Phi_b=\sum_j\chi_j(\chi_j\Phi_b)\), it converges strongly to a function \(\Phi\) supported in \(S\), antisymmetric within each spin.
+To see support in this Fourier identification, test against sampled smooth compact functions off \(S\), whose zero-extended transforms converge by rapid decay.
+The norms converge, and
+\begin{equation}\label{reconstruct}
+\sum_{j\ne *}q_j(\chi_j\Phi)-I(\Phi)
+     \le \liminf q_b(\Phi_b)
+     \le (\lambda_-+1)\|\Phi\|^2+C_m/|\log\delta|.
+\end{equation}
+Here \(q_0\) is the free shifted form.
+
+\subsection{Recovery and removal of the cutoffs}
+On the comparison sequence, denote the new spacing by \(b'\).
+Take the recovery by Fourier restriction \(R_{j,b'}\) of each \(\chi_j\Phi\) from Section~\ref{transfer}, omitting the last piece.
+Define
+\[
+              U_{b'}=\eta\sum_{j\ne *}\chi_j R_{j,b'} .
+\]
+It converges strongly to \(\Phi\).
+It has the required antisymmetry. Uniqueness of each limiting split and invariance of the kinetic and trace maps under index relabeling ensure that the family of Fourier restrictions transforms by the same labels and permutation signs as \(\chi_j\Phi\).
+The identical meshes in every coordinate preserve this property.
+Its support is strictly inside the padded cube.
+
+To bound its energy, apply the same partition identity.
+The last term is zero.
+In \(\chi_i U_{b'}\), the contribution with \(j=i\) has a strongly convergent split by \eqref{commute}. A term with a different pair label \(j\) has a multiplier \(\eta\chi_i\chi_j\) vanishing on the \(j\)-diagonal.
+Thus it is strongly convergent in \(H^1\), as are contributions from the free label.
+For \(i=0\) all terms are regular.
+Summing these finitely many splits gives the unique limiting split of \(\chi_i\Phi\), and all other contact terms vanish on the support.
+Therefore
+\[
+ \limsup q_{b'}(U_{b'})\le\sum_{i\ne *}q_i(\chi_i\Phi)-I(\Phi).
+\]
+In particular the full partition correction cancels.
+By \eqref{reconstruct}, normalization and removal of the shift, the comparison energy in physical units has limsup at most \(\lambda_-+C_m/((1-C_m\delta^2)|\log\delta|)\).
+
+For any target side \(\ell'\to\infty\) use \(b'=(1+2\eta_0)/\ell'\), translating the lattice cube by an integer number of sites so it contains the compact support for small \(b'\).
+Translation by whole lattice steps has no effect on the form.
+Multiplication by \((1+2\eta_0)^2\) converts the rescaled comparison to \((\ell')^2 e_m(\ell',a')\).
+Thus, for every target sequence,
+\[
+ \limsup_{\ell'\to\infty}(\ell')^2 e_m(\ell',a')
+ \le (1+2\eta_0)^2
+ \left(\lambda_-+\frac{C_m}{(1-C_m\delta^2)|\log\delta|}\right).
+\]
+The source and target mesh limits were taken with both cutoffs fixed.
+Now send \(\delta\downarrow0\), then \(\eta_0\downarrow0\).
+The upper accumulation value is at most \(\lambda_-\), proving Proposition~\ref{fixed}.
+
+\section{From balanced cubes to the joint limit}\label{finish}
+\begin{proof}[Proof of Theorem~\ref{main} and \eqref{character}]
+For a fixed \(n\ge1\), take sides, regulators and spin splits realizing \(d_n^-\) in Section~\ref{local} along a sequence.
+In a cube of side \(2\ell+2\) place eight copies of a minimizing cube of side \(\ell\), leaving two empty sites between neighboring cubes.
+For an original split \((u,n-u)\) interchange the species in four copies.
+The Hamiltonian is invariant under this interchange and the total population is \(4n\) in each spin.
+Antisymmetrizing the product within each species is the exterior product on disjoint supports.
+Every term inside a cell has even fermion parity, and no hopping term connects two cells.
+Thus
+\[
+ \frac{(2\ell+2)^2e_{4n}(2\ell+2,a)}{(8n)^{5/3}}
+ \le (1+1/\ell)^2\frac{\ell^2E_D(\ell,n,a)}{n^{5/3}} .
+\]
+By Proposition~\ref{fixed}, the left side converges to the same number along every sequence.
+Consequently
+\[
+ \gamma_+\le d_{8n}^+\le\frac{\lambda_{4n}}{(8n)^{5/3}}\le d_n^- .
+\]
+Taking the infimum gives \(\gamma_+=\gamma_-\), since the reverse inequality follows from the definitions.
+Also \(d_{2m}^+\le\lambda_m/(2m)^{5/3}\) for every \(m\).
+These inequalities give \eqref{character} with \(\xi=\gamma_-/\free\).
+
+Proposition~\ref{red} now yields the same limit for every joint sequence.
+Failure of the uniform assertion would produce a fixed \(\eta>0\) and counterexamples with \(N\ge j\), \(\rho\le1/j\) and suitable \(a_j\) for each \(j\), contradicting this conclusion.
+Admissible joint sequences exist, so the constant is unique.
+Sections~\ref{lower} and~\ref{upper}, together with Appendix~\ref{cert}, give \eqref{bounds}.
+\end{proof}
+
+\appendix
+\section{Regulator derivatives of low-energy states}\label{deriv}
+A natural alternative to the mesh comparison would be to differentiate the minimum along a segment in \(\cube\).
+We show that the hypothesis \(H_\Psi=O(Nh^2)\) alone does not yield a sufficiently small derivative.
+This appendix is independent of the existence argument.
+
+\subsection{The derivative and a finite-grid example}
+For a unit direction \(b\), \(v=4\sum b_jq_j^2,\ r=v/\varepsilon\).
+For \(I=[1/(2\varepsilon)]=1/g\), dominated differentiation gives \(I'=-I\,\mathbb E_\nu r,\ I''=2I\,\mathbb E_\nu r^2\) under \(d\nu=g\,d^3k/((2\pi)^3\,2\varepsilon)\).
+Hence
+\[
+ g'=g\mathbb E_\nu r,\qquad g''=-2g\operatorname{Var}_\nu r .
+\]
+For derivatives at the boundary extend the dispersion to a small open enlargement of \(\cube\). There \(\varepsilon\) remains comparable to \(|k|^2\) and \(|r|\) stays bounded, which suffices for domination. The bound \(|r|\le1\) is used only on \(\cube\).
+On any zero-free inversion-matched grid the same formulas hold with its own reciprocal average.
+
+For such a grid let \(D=2\operatorname{diag}\varepsilon,\ \psi_i=1/(2\varepsilon_i)\) and \(g_L=V/\sum_i\psi_i\).
+The pair form \(D-(g_L/V){\bf1}{\bf1}^*\) is \(D^{1/2}(1-P)D^{1/2}\) with \(P\) projection onto \(D^{-1/2}{\bf1}\).
+Its kernel is exactly the span of \(\psi\).
+Differentiating the null equation and pairing on the left with \(\psi\) gives zero derivative expectation.
+The derivative operator need not annihilate \(\psi\).
+On restricting \(\psi\) to a subset \(S\) of mass \(z=\sum_{i\in S}\psi_i\) the form equals \(z(1-z/\sum_i\psi_i)\).
+
+For a nonconstant example take up momenta \((\pm\pi/2,0\ \mathrm{or}\ \pi,0\ \mathrm{or}\ \pi)\) and their negatives for down.
+This is a one-axis antiperiodic twist.
+Twisting every axis by \(\pi\) in boundary phase makes the \(2^3\) dispersion flat and the curvature test trivial.
+This separate grid calculation uses its own \(g_L\) only to test the null equation. The direction used for this example is \(a=(t,t,t)\), with derivative in \(t\), so there is no unit-direction factor here.
+
+\subsection{A uniform bound}
+Suppose \(H_\Psi\le C_2 s\).
+By Section~\ref{lower}, \(\contact_\Psi=O(Nh)\).
+Write \(G(\lambda)=[1/(2(\varepsilon+h^2+\lambda v))]_L^{-1}\), \(|\lambda|\le1/2\).
+Uniformly
+\[
+ G(0)=g+O(h),\quad G'(0)=g'+O(h),\quad |G''|\le C_3 .
+\]
+For the first derivative the integral change in the numerator is bounded by a constant times \([\min(1,h^2/|k|^2)]=O(h^2)\) and the grid error by \(O(1/L)\), using the Hessian estimate above also for \(v/(\varepsilon+h^2)^2\).
+The second derivative follows by bounded ratios.
+Applying \eqref{pauliop} gives
+\[
+ 0\le H_\Psi+Nh^2+\lambda\langle T(v)-g'\contact\rangle_\Psi
+           + O((h+\lambda^2)\contact_\Psi).
+\]
+Testing \(\lambda=\pm\sqrt h\) yields
+\begin{equation}\label{differential}
+|\langle T(v)-g'\contact\rangle_\Psi|\le C_4 Nh^{3/2}.
+\end{equation}
+The bound exceeds the scale \(s\) by a factor of order \(h^{-1/2}\).
+The examples below attain this order.
+
+If the left side were \(o(s)\) uniformly on all ground states, the minimum along a regulator segment would have oscillation \(o(s)\).
+Indeed its right derivative is the minimum of the derivative form on the normalized ground space, and its left derivative is the maximum.
+For the first formula, test the forward quotient on a current minimizer and the reverse inequality on a forward minimizer.
+Compactness makes any limiting vector a current minimizer.
+The other formula follows by reversal.
+Finite-box Lipschitz continuity gives absolute continuity and the segment length is at most \(\sqrt3\).
+This conditional argument handles crossings.
+It would still leave convergence at a single regulator.
+
+\subsection{Projected states with opposite derivative signs}
+Fix \(a=0\), vary its first coordinate inward, so \(v=4q_1^2\).
+Let
+\[
+ M=[r/\varepsilon],\qquad U=[r^2/\varepsilon],\qquad
+ B_0=U-gM^2/2=(2/g)\operatorname{Var}_\nu(r)>0 .
+\]
+The variance is positive because \(r\) is continuous off zero and nonconstant.
+Use the deformations from Section~\ref{upper} with their own number-matching scales.
+For \(\theta=\pm\kappa\) the projected trial energy still has exactly the same leading limit as in Section~\ref{upper}.
+For \(\theta=\sqrt\kappa\) it is \(O(s)\).
+Indeed for the unperturbed \(t=t(\varepsilon/\kappa^2)\),
+\[
+ |\varepsilon t^2-At|\le C_5\kappa^2(1+\varepsilon/\kappa^2)^{-2}.
+\]
+Thus the first sum in \eqref{square} changes at fixed \(\kappa\) by \(O(V|\theta|\kappa^5+V\theta^2\kappa^4)\) before the change in absence probabilities.
+Here \(\sum\varepsilon t^2=O(V\kappa^4)\) by the inverse-dispersion estimate.
+The probabilities change from \(1-P(\varepsilon/\kappa^2)\) by \(O(|\theta|)P+o(1)P\) uniformly, costing \(o(V\kappa^5)\).
+Also \(Q_S/V-2A/g=O(\kappa^3+|\theta|\kappa^2)\).
+These estimates prove the energy claims without comparing the scales of different projected states term by term.
+
+Now keep the kinetic and contact derivatives on exactly the same vector.
+Uniformly for these choices,
+\begin{equation}\label{signed}
+\begin{split}
+ V^{-1}\mathbb E_{-}\sum_{i\notin S}v_i t_i^2
+    &= A^2(M+2\theta U)+O(\theta^2\kappa^4)+o(\kappa^5),\\
+ V^{-1}\mathbb E_{-} Q_S &= 2A/g+\theta A M+o(\kappa^3),\\
+ V^{-2}\operatorname{Var}_- Q_S &=O(\kappa^6).
+\end{split}
+\end{equation}
+For the first line, \(v t^2\le C_6\kappa^4\), so blocking costs \(O(\kappa^7)\) per site.
+Off zero, replacing \(t^2\) by \(A^2/\varepsilon^2\) after multiplication by \(v\) costs \(O(\kappa^4\min(1,\kappa^2/\varepsilon))\) pointwise.
+Its average is \(O(\kappa^6)\).
+The zero convention and grid errors are \(o(\kappa^5)\) after multiplication by \(A^2\), by the Hessian estimate for \(M\) and also for \(U\).
+For the second line, replacing the conditional sum by \(\sum Z_i\) costs \(o(V\kappa^3)\) because \(t_i\) is bounded and the inclusion probabilities have uniform relative error.
+At \(\theta=0\), subtract \(A/\varepsilon_i\) off zero.
+The remainder divided by \(V\kappa^3\) in the sum tends to \(\int_p (d/2)(1/W-1/u)=0\).
+For nonzero \(\theta\), the change in \(Z_i\) differs from \(\theta r_i t\) by \(O(|\theta|t^3)\), with average \(O(|\theta|\kappa^3)\).
+Replacing \(t\) by \(A/\varepsilon_i\) here costs another \(O(|\theta|\kappa^3)\) by the integrable difference bound.
+The last line follows from the deterministic \(O(m)\) bound on the blocked sum.
+
+Use \(g'=g^2 M/2\) and \eqref{projected}.
+The constant terms cancel and
+\[
+ \frac{\langle T(v)-g'\contact\rangle_\Psi}{RV}
+    =4 A^2\theta B_0+O(\theta^2\kappa^4)+o(\kappa^5).
+\]
+Hence the two signs of \(\theta=\pm\kappa\) give opposite nonzero limiting residuals in units of \(s\), namely
+\[
+               \pm d^2 B_0/(2J)^{5/3}.
+\]
+For \(\theta=\sqrt\kappa\) the residual is asymptotic to \(d^2 B_0 V\kappa^{9/2}\), attaining the order of \eqref{differential}.
+These examples are valid for any joint sequence with this fixed regulator, e.g. \(m=j^3,\ L=j^2\) for \(j\ge2\).
+These are trial states.
+They show that even the leading projected BCS energy does not imply an \(o(s)\) derivative estimate.
+Whether such an estimate holds uniformly on the ground space remains open here.
+
+\section{Enclosing the two variational constants}\label{cert}
+The inequalities for the many-body energy are analytic.
+The two strict decimal comparisons reduce to the following finite rational calculations, implemented in \texttt{verify.py}.
+
+\paragraph{Lower constant.}
+For \(0<x<1\) put \(S_k(x)=\sum_{i=0}^{k-1}x^{2i+1}/(2i+1)\).
+Then
+\[
+ 0<x\atanh x-xS_k(x)\le\frac{x^{2k+2}}{(2k+1)(1-x^2)} .
+\]
+At \(k=50\) the upper estimate for \(B(0.62317)\) is negative and the lower estimate for \(B(0.62318)\) is positive.
+Raising these endpoints to the tenth power and comparing with the cubes of \(0.2067\) and \(0.2068\) gives
+\(0.2067<x_*^{10/3}<0.2068\).
+
+\paragraph{Upper constant.}
+Let \(I(d)\) denote the radial gap integral in Section~\ref{upper} without the angular factor, and let \(j(d)=\int_0^\infty r^2P(r^2)\,dr\), so \(j=2\pi^2J\) at the root.
+Split both integrals at 1 and substitute \(r=1/x\) on the tail.
+For \(0\le x\le1\) put
+\[
+ u=x^2,\quad W=\sqrt{(1-u)^2+d^2},\qquad
+ Y=\sqrt{(1-u)^2+d^2u^2}.
+\]
+Rationalizing the two tail expressions gives
+\begin{align*}
+ I(d)&=\int_0^1\left(1-\frac{u}{W}
+             +\frac{-2+(1+d^2)u}{Y(1+Y)}\right)\,dx,\\
+ j(d)&=\int_0^1\left(\frac u2\left(1+\frac{1-u}{W}\right)
+             +\frac{d^2}{2Y(Y+1-u)}\right)\,dx .
+\end{align*}
+Divide \([0,1]\) into \(40\,000\) equal closed intervals.
+Bound \(u\) by the squares of the endpoints.
+Bound each nonnegative term in the radicands separately and round outward in units of \(10^{-12}\), using integer square roots.
+All denominators are positive.
+For the signed numerator in \(I\), use the lower denominator for a negative lower numerator and the upper denominator for a positive lower numerator, reversing the choices for upper bounds.
+Summing interval bounds times interval lengths gives \(I(1.1620)<0<I(1.1624)\).
+Evaluating \(j\) over the entire bracket for \(d\) gives bounds \(j_-\le j\le j_+\) satisfying
+\[
+ (3j_-)^2(0.591)^3>1,\qquad (3j_+)^2(0.590)^3<1.
+\]
+Thus \(0.590<(6\pi^2J)^{-2/3}<0.591\).
+
+The other calculations in the companion script test finite instances of the pair, occupation, projection, exterior-power, one-contact and partition identities.
+The localization estimates, compactness arguments and joint limit are proved in the text.
+The script does not compute \(\xi\).
+
+\section*{Author contributions and use of AI}
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{3pt}
+\bibitem{CGSZ}
+J.~Carlson, S.~Gandolfi, K.~E.~Schmidt and S.~Zhang,
+\href{https://doi.org/10.1103/PhysRevA.84.061602}{Auxiliary-field quantum Monte Carlo method for strongly paired fermions},
+\emph{Phys. Rev. A} \textbf{84} (2011), no.~6, 061602(R).
+
+\bibitem{Goto}
+Y.~Goto,
+Stability and thermodynamic limit of \(N+M\) fermion systems with point interactions,
+preprint (2026), \href{https://arxiv.org/abs/2612.22150}{arXiv:2612.22150}.
+
+\bibitem{Lieb}
+E.~H.~Lieb,
+\href{https://doi.org/10.1103/PhysRevLett.62.1201}{Two theorems on the Hubbard model},
+\emph{Phys. Rev. Lett.} \textbf{62} (1989), no.~10, 1201--1204.
+
+\bibitem{MPS}
+M.~Marini, F.~Pistolesi and G.~C.~Strinati,
+\href{https://doi.org/10.1007/s100510050165}{Evolution from BCS superconductivity to Bose condensation: analytic results for the crossover in three dimensions},
+\emph{Eur. Phys. J. B} \textbf{1} (1998), no.~2, 151--159.
+
+\bibitem{Neko}
+Neko2333OWO,
+A lower bound on the charge form of the equal-mass two-component unitary Fermi gas for all particle numbers, sharp for balanced systems,
+preprint (2026), \href{https://doi.org/10.5281/zenodo.24347779}{doi:10.5281/zenodo.24347779}.
+
+\bibitem{SY}
+R.~Seiringer and J.~Yin,
+\href{https://doi.org/10.1007/s10955-008-9527-x}{Ground state energy of the low density Hubbard model},
+\emph{J.
+Stat. Phys.} \textbf{131} (2008), no.~6, 1139--1154.
+\end{thebibliography}
+\end{document}

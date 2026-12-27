@@ -1,0 +1,32 @@
+{
+  "title": "The Bertsch parameter for a family of resonant lattice Fermi gases",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "version": "1.0.0",
+  "language": "eng",
+  "creators": [
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    },
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    }
+  ],
+  "description": "<p>For a balanced two-component Fermi gas on the three-dimensional cubic lattice, the ground energy divided by the continuum free-gas energy has a joint limit as the particle number tends to infinity and the density tends to zero at arbitrary relative rates. The convergence is uniform over three independently varied quartic corrections to the dispersion, with each coefficient in [0,1]. The on-site attraction is tuned by the infinite-volume two-body resonance integral in every finite box.</p><p>The limit is characterized by fixed-population Dirichlet minima. A contact-preserving spatial partition and an exterior-power estimate for a positive ground-state matrix reduce the comparison of lattice spacings to single-contact forms. An occupation inequality and a number-projected pairing state give 0.2067 &lt; ξ &lt; 0.591. Identification with a specified self-adjoint continuum many-contact Hamiltonian, universality for other regularizations and the exact physical value remain open.</p>",
+  "keywords": [
+    "Bertsch parameter",
+    "unitary Fermi gas",
+    "joint dilute limit",
+    "resonant lattice Hamiltonian",
+    "spin reflection positivity"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/zxcipo753/bertsch-parameter-resonant-lattice-unitary-fermi-gas",
+      "scheme": "url",
+      "relation": "isSupplementTo"
+    }
+  ]
+}
